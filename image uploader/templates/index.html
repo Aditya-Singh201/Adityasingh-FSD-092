@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Uploader & Downloader</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📸 Image Uploader</h1>
+
+        <form method="POST" action="/upload" enctype="multipart/form-data" class="upload-form">
+            <input type="file" name="file" accept="image/*" required>
+            <button type="submit">Upload Image</button>
+        </form>
+
+        <hr>
+
+        <h2>🖼️ Available Images</h2>
+        
+        <div class="image-gallery">
+            {% if files %}
+                {% for filename in files %}
+                    <div class="image-item">
+                        <img src="{{ url_for('uploaded_file', filename=filename) }}" alt="{{ filename }}">
+                        <div class="image-actions">
+                            <a href="{{ url_for('uploaded_file', filename=filename) }}" target="_blank">View</a>
+                            <a href="{{ url_for('download_file', filename=filename) }}">Download</a>
+                        </div>
+                        <p class="filename">{{ filename }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No images uploaded yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
